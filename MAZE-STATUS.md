@@ -1,6 +1,6 @@
 # TIDELIGHT — construction checkpoint
 
-Updated 2026-12-13 17:17 Shanghai.
+Updated 2026-12-13 17:59 Shanghai.
 
 ## Recovery notes
 
@@ -8,7 +8,7 @@ The previous kit CLI run verified 24 kit files, then stopped at `spawnSync git E
 
 ## Current state
 
-The core maze generator and expedition state machine are preserved. The finished offline browser game has a responsive original Canvas interface, exploratory fog and trail minimap, keyboard and click-to-route input, five increasing chambers, timed vents, keys/sluices, fold portals, sonar, synthesized sound, pausing, scoring and chamber results. Deterministic URL showcase states are implemented. Everything in game/ is agent-authored; only the permitted required vendor file was copied. No git operations, pushing, or submission will be performed. Build artifacts and local validations are complete; the overall gate remains open because browser interactive E2E and the kit CLI did not pass in this environment.
+The first TIDELIGHT version was formally submitted at approximately 17:30 Shanghai and passed server-side checks (caller report). This iteration preserves the maze generator and submitted layout while improving keyboard responsiveness with a short turn buffer and adding synthesized movement ticks. The game remains offline, with a responsive original Canvas interface, exploratory fog and trail minimap, click-to-route input, five increasing chambers, timed vents, keys/sluices, fold portals, sonar, pausing, scoring and chamber results. All game files remain agent-authored; only the permitted vendor file was copied. No git operations, pushing, or submission are being performed here.
 
 ## Design and implementation plan
 
@@ -31,11 +31,14 @@ The core maze generator and expedition state machine are preserved. The finished
 - Two consecutive `MAKEFUN_OUTPUT_DIR=out node main.ts` builds produced byte-identical outputs; `node scripts/self-check.mjs out` confirmed the game tree, references and dossier bytes.
 - Every browser `.js` module and repository `.mjs` script passed `node --check`. The `main.ts` entry point executed successfully in both builds. `vendor/makefun-game.ts` still matches the kit starter byte-for-byte.
 - README has the game overview, controls, offline details, local build command and badge links.
+- **Iteration polish:** buffered a quick directional tap for up to 200 ms while a smooth cell transition is finishing; the queued turn begins at the next cell and expires instead of causing unintended repeat movement. Added a quiet synthesized step tone for each arrival.
+- Extended `scripts/test.mjs` to verify turn buffering across an in-progress step and that a released buffered input advances exactly one cell. The full deterministic maze and five-chamber suite still passes.
+- This change does not alter layout, colors, or canvas rendering. Existing authentic screenshots remain representative; no screenshot recapture is required for this iteration.
 
-## To do
+## Remaining environment limits
 
-- Still outstanding: interactive browser end-to-end smoke test (keys, click-to-route, pause, sonar, win) and a successful kit CLI `check`. The present sandbox blocks a fresh Chrome launch and the existing DevTools listener; the CLI previously stopped at `spawnSync git EPERM`, and it was not rerun to avoid Git operations.
-- If the CLI is run later in an environment where its Git-dependent check is permitted, also satisfy any transcript requirement it reports before marking every gate complete.
+- Interactive browser end-to-end and kit CLI checks were not rerun during this polish iteration. Prior environment attempts could not start/access Chrome because sandbox operations were denied; the prior CLI attempt stopped at `spawnSync git EPERM`. Do not report these as passing. The first submitted version's server checks passed per the caller; this iteration's required local tests and artifact checks passed below.
+- No screenshot recapture was needed because only input buffering and synthesized audio changed; no image pixels or showcase arrangement changed.
 
 ## Screenshot reproduction
 
@@ -43,4 +46,4 @@ Serve `game/` as the server root; use desktop Chrome at 1280×800, device scale 
 
 ## Verification
 
-`node scripts/test.mjs`: PASS. `node scripts/self-check.mjs --source`: PASS (8 files, 60,506 bytes, 11 references). `MAKEFUN_OUTPUT_DIR=out node main.ts` twice: PASS, byte-identical; `node scripts/self-check.mjs out`: PASS (dossier bytes match). All `.js`/`.mjs` syntax checks: PASS. Vendor file parity: PASS. Four genuine screenshots: PASS (1280×800; 77,677–99,115 bytes). README: PASS. Kit CLI: NOT PASSED (previous run verified 24 kit files, then `spawnSync git EPERM`; intentionally not rerun). Browser interactive E2E: NOT PASSED (fresh Chrome launch and DevTools access blocked by sandbox permissions). **Overall status: not marked “本轮构建完成” until those remaining gates can be run successfully.**
+Iteration verification (2026-12-13 17:59 Shanghai): `node scripts/test.mjs` PASS, including turn-buffer regression; `node scripts/self-check.mjs --source` PASS (8 game files, 60,986 bytes, 11 references); every game `.js` and script `.mjs` passed `node --check`; two consecutive `MAKEFUN_OUTPUT_DIR=out node main.ts` builds were byte-identical; `node scripts/self-check.mjs out` PASS (references resolve and dossier bytes match). Existing four real screenshots remain 1280×800 and within size limits. Browser interactive E2E and kit CLI were not run in this iteration; do not claim they passed. No git operations were performed. **本轮迭代完成。**

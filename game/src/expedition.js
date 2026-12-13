@@ -14,7 +14,7 @@ export class Expedition {
     this.elapsed = 0; this.penalty = 0; this.steps = 0; this.tideHits = 0;
     this.sonarCharges = this.maze.sonar; this.sonarUntil = 0; this.sonarAge = 99;
     this.slowUntil = 0; this.portalCooldown = 0; this.trapCooldown = 0;
-    this.motion = null; this.route = []; this.routeGoal = null; this.result = null;
+    this.motion = null; this.route = []; this.routeGoal = null; this.bufferedDirection = null; this.bufferExpires = 0; this.result = null;
     this.notice = { text: 'Find the brass key. Follow your curiosity.', kind: 'info', until: 5 };
     this.revealAround(this.player); this.visited.add(cellKey(this.player.x, this.player.y));
     this.mode = 'playing'; this.emit('chamber');
@@ -96,6 +96,10 @@ export class Expedition {
   update(dt, direction = null) {
     if (this.mode !== 'playing') return;
     this.elapsed += dt; this.sonarAge += dt;
+    if (direction) {
+      this.bufferedDirection = direction;
+      this.bufferExpires = this.elapsed + .2;
+    }
     if (this.motion) {
       const m = this.motion; m.progress = Math.min(1, m.progress + dt / m.duration);
       const t = m.progress * m.progress * (3 - 2 * m.progress);
@@ -104,8 +108,18 @@ export class Expedition {
     }
     if (this.mode !== 'playing') return;
     this.checkTide();
-    if (direction) { this.route = []; this.routeGoal = null; if (!this.motion) this.walk(direction.x, direction.y); }
-    else if (!this.motion && this.route.length) { const next = this.route.shift(); if (!this.walk(next.x - this.player.x, next.y - this.player.y)) this.route = []; }
+    const bufferedDirection = this.elapsed <= this.bufferExpires ? this.bufferedDirection : null;
+    if (bufferedDirection) {
+      this.route = []; this.routeGoal = null;
+      if (!this.motion) {
+        const started = this.walk(bufferedDirection.x, bufferedDirection.y);
+        this.bufferedDirection = null;
+        if (!started) this.route = [];
+      }
+    } else if (!this.motion && this.route.length) {
+      const next = this.route.shift();
+      if (!this.walk(next.x - this.player.x, next.y - this.player.y)) this.route = [];
+    }
   }
   finishChamber() {
     const fraction = this.memories.size / this.maze.memories.length;

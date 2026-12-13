@@ -81,6 +81,20 @@ assert.equal(fullRun.completed.length, CHAMBERS.length, 'final result keeps ever
 
 const movement = new Expedition('0417');
 movement.start('0417');
+const bufferTarget = reachableCells(movement.maze, movement.player, movement.maze.gate)
+  .map(point => ({ point, route: findRoute(movement.maze, movement.player, point, { blocked: movement.maze.gate }) }))
+  .sort((first, second) => second.route.length - first.route.length)[0].point;
+const bufferedRoute = findRoute(movement.maze, movement.player, bufferTarget, { blocked: movement.maze.gate });
+assert(bufferedRoute.length > 2, 'buffer fixture has at least two consecutive steps');
+assert(movement.walk(bufferedRoute[1].x - movement.player.x, bufferedRoute[1].y - movement.player.y), 'first buffered step starts');
+movement.update(.04, { x: bufferedRoute[2].x - bufferedRoute[1].x, y: bufferedRoute[2].y - bufferedRoute[1].y });
+movement.update(.08);
+assert(movement.motion, 'a quick turn pressed during motion starts at the next cell');
+assert.deepEqual({ x: movement.motion.x, y: movement.motion.y }, bufferedRoute[2], 'buffered turn follows the requested corridor');
+movement.update(.25);
+assert.equal(movement.motion, null, 'released buffered input does not repeat after its grace window');
+assert.deepEqual({ x: movement.player.x, y: movement.player.y }, bufferedRoute[2], 'buffered turn advances exactly one cell');
+movement.restart();
 const knownCorridor = movement.maze.cells.flatMap((row, y) => row.map((floor, x) => ({ floor, x, y })))
   .find(cell => cell.floor === 0 && movement.known.has(cellKey(cell.x, cell.y)) && !movement.visited.has(cellKey(cell.x, cell.y)));
 assert(knownCorridor && movement.navigateTo(knownCorridor), 'mouse routes can target a known passage');

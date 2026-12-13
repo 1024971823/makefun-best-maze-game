@@ -155,7 +155,8 @@ function handlePrimaryAction() {
 }
 
 game.onEvent(({ type }) => {
-  if (type === 'key') audio.play('key');
+  if (type === 'step') audio.play('step');
+  else if (type === 'key') audio.play('key');
   else if (type === 'memory') audio.play('memory');
   else if (type === 'unlock') audio.play('unlock');
   else if (type === 'fold') audio.play('fold');
