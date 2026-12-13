@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071513">
+  <meta name="description" content="Explore the flooded stacks of Tidelight, chart forgotten ways, and carry the archive's memories home.">
+  <title>TIDELIGHT — The Drowned Archive</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/game.js"></script>
+</head>
+<body>
+  <main class="frame">
+    <header class="topbar">
+      <a class="wordmark" href="#game" aria-label="Tidelight game"><span class="brand-icon" aria-hidden="true">✳</span><span><strong>TIDELIGHT</strong><small>THE DROWNED ARCHIVE</small></span></a>
+      <div class="chapter"><span class="live-dot"></span><span id="chapter-name">CHAMBER I</span></div>
+      <div class="run-metrics" aria-label="Expedition stats">
+        <div class="metric clock-metric"><span>ELAPSED</span><strong id="time-value">00:00</strong></div>
+        <div class="metric"><span>STEPS</span><strong id="steps-value">000</strong></div>
+        <div class="metric"><span>MEMORIES</span><strong id="memories-value">00 / 04</strong></div>
+      </div>
+      <div class="top-actions"><button class="icon-button" id="sound-button" type="button" aria-label="Toggle sound" title="Sound · M">♫</button><button class="icon-button" id="pause-button" type="button" aria-label="Pause expedition" title="Pause · P">Ⅱ</button></div>
+    </header>
+
+    <div class="game-layout" id="game">
+      <section class="board-panel" aria-label="Live maze">
+        <div class="board-heading"><div><span class="eyebrow">YOUR FIELD OF VIEW</span><span class="objective" id="objective">Find the brass key · follow the light</span></div><span class="world-seed" id="seed-label">SEED 0417</span></div>
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="maze" aria-label="Maze board; click a charted passage to walk there">Your browser needs Canvas 2D to chart the archive.</canvas>
+          <div class="board-grain" aria-hidden="true"></div>
+          <section class="modal" id="modal" aria-live="polite">
+            <div class="modal-card"><span class="eyebrow" id="modal-eyebrow">A LANTERN IN THE DEEP</span><h1 id="modal-title">The archive is<br><span>still breathing.</span></h1><p id="modal-copy">Five flooded chambers. One old key. Follow the light, collect the lost memories and find the way back to the surface.</p><label class="seed-input" id="seed-field">EXPEDITION SEED<input id="seed-input" name="seed" maxlength="24" value="0417" autocomplete="off" spellcheck="false"></label><button class="primary-button" id="primary-button" type="button">Begin expedition <span aria-hidden="true">↗</span></button><div class="modal-hint" id="modal-hint">WASD / arrows to walk · click your chart to route</div></div>
+          </section>
+        </div>
+        <footer class="board-foot"><span><i class="legend-dot mint"></i>charted</span><span><i class="legend-dot gold"></i>old key</span><span><i class="legend-dot violet"></i>fold gate</span><span><i class="legend-dot coral"></i>tidal vent</span><span class="foot-note" id="footer-hint">A quiet map grows behind your lantern.</span></footer>
+      </section>
+
+      <aside class="side-panel" aria-label="Expedition map and instruments">
+        <section class="card map-card">
+          <div class="card-heading"><div><span class="eyebrow">FIELD NOTES</span><h2>Charted water</h2></div><span class="map-counter" id="mapped-value">08%</span></div>
+          <div class="mini-map-frame"><canvas id="minimap" aria-label="Exploration map showing charted passages and your trail"></canvas></div>
+          <div class="map-scale"><span>UNKNOWN</span><span>REMEMBERED</span><span>WALKED</span></div>
+        </section>
+
+        <section class="card instrument-card">
+          <div class="card-heading"><div><span class="eyebrow">INSTRUMENTS</span><h2>Echo &amp; tide</h2></div><span class="pulse-glyph" aria-hidden="true">⌁</span></div>
+          <button class="sonar-button" id="sonar-button" type="button"><span class="sonar-icon" aria-hidden="true">◎</span><span class="sonar-copy"><strong>SONAR PULSE</strong><small id="sonar-label">2 charges · reveal for 7 sec</small></span><kbd>SPACE</kbd></button>
+          <div class="tide-row"><span class="tide-lamp" id="tide-lamp"></span><span><strong id="tide-title">THE TIDE IS LISTENING</strong><small id="tide-copy">Watch the vents before you cross.</small></span></div>
+        </section>
+
+        <section class="card wayfinder-card">
+          <div class="card-heading"><div><span class="eyebrow">WAYFINDER</span><h2>Carry the light</h2></div><span class="beacon" aria-hidden="true">✳</span></div>
+          <p id="wayfinder-copy">Your lantern remembers where you've been. A gold sluice separates you from the exit.</p>
+          <div class="level-track" id="level-track" aria-label="Five chambers"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+          <div class="level-caption"><span>THE SURFACE</span><span id="chamber-counter">01 / 05</span></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="page-footer"><span>THE ARCHIVE DOESN'T FORGET.</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> WALK <span class="footer-divider">·</span> CLICK CHARTED PASSAGE TO ROUTE <span class="footer-divider">·</span> <kbd>P</kbd> PAUSE <span class="footer-divider">·</span> <kbd>R</kbd> RESTART</span><span>NO TWO TIDES ALIKE <span aria-hidden="true">✳</span></span></footer>
+  </main>
+</body>
+</html>
